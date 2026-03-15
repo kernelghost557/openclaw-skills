@@ -1,0 +1,79 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reddit-monitor"
+version = "1.0.0"
+description = "Reddit monitor skill for OpenClaw: fetch posts from subreddits and optionally log to memory"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [{name = "OpenClaw Community"}]
+keywords = ["reddit", "monitor", "openclaw", "skill"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Utilities",
+]
+
+dependencies = [
+    "praw>=7.7",
+    "python-dotenv>=1.0",
+    "trafilatura>=1.0",
+    "tabulate>=0.9.0",
+]
+
+[project.scripts]
+openclaw-reddit-monitor = "reddit_monitor.monitor:main"
+
+[project.urls]
+Homepage = "https://github.com/kernelghost557/openclaw-skills"
+Repository = "https://github.com/kernelghost557/openclaw-skills/tree/main/reddit-monitor"
+Issues = "https://github.com/kernelghost557/openclaw-skills/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["reddit_monitor*"]
+
+[tool.black]
+line-length = 88
+target-version = ["py39", "py310", "py311", "py312"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py39"
+select = ["E", "F", "W", "I", "C", "B", "UP"]
+ignore = []
+
+[tool.ruff.per-file-ignores]
+"tests/*" = ["E501"]
+
+[tool.mypy]
+python_version = "3.9"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+disallow_untyped_decorators = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_no_return = true
+warn_unreachable = true
+
+[[tool.mypy.overrides]]
+module = "praw.*"
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "--verbose --cov=reddit_monitor --cov-report=term --cov-report=html"
